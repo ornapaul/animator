@@ -1,0 +1,460 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-header-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.drawing-select {
+  max-width: 100%;
+  background: #0f0f1e;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* Playback + shape controls: compact panel in the bottom-right of the canvas. */
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(15, 15, 30, 0.9);
+  border: 1px solid #3a3a5e;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  min-width: 200px;
+}
+.playback-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d4c5a0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.controls .speed-label,
+.controls .shape-label {
+  flex: 1;
+}
+.controls .speed-label input,
+.controls .shape-label input {
+  flex: 1;
+  min-width: 80px;
+}
+.controls input[type="range"] {
+  accent-color: #7fd1ff;
+}
+
+/* Sorting Hat entry + badge on animator controls */
+.sort-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #3a3a5e;
+}
+.sort-btn {
+  width: 100%;
+  background: #2a2418;
+  color: #e8d8b0;
+  border: 1px solid #c9a227;
+  border-radius: 4px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+.sort-btn:hover {
+  background: #3a3220;
+  border-color: #ffe875;
+  color: #fff8dc;
+}
+.sort-me {
+  background: #3a2410;
+  border-color: #ffe875;
+  color: #ffe875;
+  font-size: 18px;
+  padding: 12px 16px;
+}
+.house-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #c9a227;
+  background: rgba(20, 16, 10, 0.85);
+}
+.house-badge-name {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+.house-badge-trait { font-size: 11px; opacity: 0.85; }
+.house-badge.house-gryffindor { border-color: #c41e3a; color: #f0d0a0; }
+.house-badge.house-slytherin { border-color: #2a623d; color: #c8e0d0; }
+.house-badge.house-ravenclaw { border-color: #5b7fdb; color: #c8d4f0; }
+.house-badge.house-hufflepuff { border-color: #ecb939; color: #ffe9a8; }
+
+/* ── Full-screen Sorting Hat quiz ───────────────────────────────────────── */
+.sort-page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at top, #2a2440 0%, #0f0f1e 55%, #0a0a14 100%);
+  color: #e8d8b0;
+  font-family: Georgia, serif;
+}
+.sort-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #3a3a5e;
+}
+.sort-header h2 {
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  font-weight: normal;
+}
+.sort-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  gap: 18px;
+}
+.sort-progress {
+  color: #8a8aca;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hat-whisper {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #cfc0a0;
+}
+.sort-prompt {
+  font-size: clamp(24px, 3.4vw, 36px);
+  line-height: 1.3;
+  font-weight: normal;
+  color: #fff8dc;
+}
+.sort-choices { display: grid; gap: 12px; }
+.sort-choice {
+  text-align: left;
+  background: rgba(26, 26, 62, 0.9);
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.sort-choice:hover {
+  border-color: #c9a227;
+  background: rgba(42, 36, 64, 0.95);
+  color: #fff8dc;
+}
+.score-pips { display: flex; flex-wrap: wrap; gap: 8px; }
+.score-pip {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #4a4a8a;
+  color: #d4c5a0;
+}
+.score-pip.house-gryffindor { border-color: #c41e3a; color: #f0a8b4; }
+.score-pip.house-slytherin { border-color: #2a623d; color: #9ad0a8; }
+.score-pip.house-ravenclaw { border-color: #5b7fdb; color: #a8c0f0; }
+.score-pip.house-hufflepuff { border-color: #ecb939; color: #f0d888; }
+
+/* ── House reveal ───────────────────────────────────────────────────────── */
+.reveal-page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  font-family: Georgia, serif;
+  color: #fff8dc;
+  overflow: auto;
+}
+.reveal-gryffindor {
+  background: radial-gradient(circle at center, #5a1020 0%, #1a0a10 70%);
+}
+.reveal-slytherin {
+  background: radial-gradient(circle at center, #143020 0%, #0a1410 70%);
+}
+.reveal-ravenclaw {
+  background: radial-gradient(circle at center, #152040 0%, #080c18 70%);
+}
+.reveal-hufflepuff {
+  background: radial-gradient(circle at center, #4a3a10 0%, #14100a 70%);
+}
+.reveal-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+.reveal-house {
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  animation: reveal-pop 0.7s ease-out;
+}
+.reveal-motto {
+  font-style: italic;
+  font-size: 16px;
+  opacity: 0.9;
+  max-width: 36em;
+  margin: 0 auto 8px;
+}
+.reveal-trait {
+  font-size: 14px;
+  opacity: 0.8;
+  max-width: 34em;
+  margin: 0 auto;
+}
+.reveal-token {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 40px rgba(201, 162, 39, 0.15);
+  animation: token-glow 2.4s ease-in-out infinite alternate;
+}
+.reveal-token-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+.reveal-canvas {
+  width: min(52vw, 52vh, 420px) !important;
+  height: min(52vw, 52vh, 420px) !important;
+  display: block;
+}
+.reveal-back {
+  width: auto;
+  min-width: 200px;
+  margin-top: 8px;
+}
+@keyframes reveal-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes token-glow {
+  from { box-shadow: 0 0 24px rgba(201, 162, 39, 0.12); }
+  to { box-shadow: 0 0 48px rgba(201, 162, 39, 0.35); }
+}
+
+/* Interpreter errors overlay the canvas so they don't shift layout. */
+.output {
+  position: absolute;
+  inset: 12px;
+  z-index: 4;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  background: rgba(10, 10, 20, 0.92);
+  border-radius: 6px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
