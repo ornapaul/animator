@@ -71,65 +71,89 @@ pub fn final_announcement(house: House) -> String {
   "Better be… " <> house_name(house) <> "!"
 }
 
-/// Cryptic, atmospheric prompts in the spirit of official Sorting quizzes —
-/// original wording; choices never name houses or traits outright.
+/// Sorting prompts inspired by classic Hogwarts quizzes — lightly reworded,
+/// with one answer mapped to each house.
 pub fn questions() -> List(Question) {
   [
     Question(
-      "Four boxes sit on a table. Which do you open first?",
+      "You would be most stung if someone called you…",
+      [
+        Choice("Weak", Gryffindor),
+        Choice("Ignorant", Ravenclaw),
+        Choice("Unkind", Hufflepuff),
+        Choice("Boring", Slytherin),
+      ],
+    ),
+    Question(
+      "Which Dumbledore line settles deepest in you?",
       [
         Choice(
-          "The small battered box, with a faded note: for those who help others",
+          "\"Pity the living, and above all those who live without love.\"",
           Hufflepuff,
         ),
         Choice(
-          "The gleaming silver box, carved with a serpent you almost miss",
-          Slytherin,
+          "\"Words are, in my not-so-humble opinion, our most inexhaustible source of magic.\"",
+          Ravenclaw,
         ),
         Choice(
-          "The ornate golden box that hums when you get close",
+          "\"It matters not what someone is born, but what they grow to be.\"",
           Gryffindor,
         ),
         Choice(
-          "The plain pewter box etched with a tiny, perfect constellation",
+          "\"It does not do to dwell on dreams and forget to live.\"",
+          Slytherin,
+        ),
+      ],
+    ),
+    Question(
+      "At end-of-year exams you spot a classmate using an enchanted quill. You still finish first; they come second. What do you do?",
+      [
+        Choice(
+          "Tell the professor at once — cheating is cheating.",
+          Gryffindor,
+        ),
+        Choice(
+          "Stay quiet… but if they had beaten me, I would have spoken up.",
+          Slytherin,
+        ),
+        Choice(
+          "Pull them aside and urge them to confess themselves.",
+          Hufflepuff,
+        ),
+        Choice(
+          "Quiet high-five — sneaking that quill in took nerve and brains.",
           Ravenclaw,
         ),
       ],
     ),
     Question(
-      "You enter a garden at twilight. Where do your feet take you?",
+      "Fifth year, and a Howler arrives from home. What earned it?",
       [
-        Choice("Straight into the dark trees, toward a distant shout", Gryffindor),
-        Choice("Along the hedge maze, counting turns as you go", Ravenclaw),
-        Choice("To the glasshouse, where rare plants sleep under cloth", Slytherin),
-        Choice("To the warm kitchen garden, where someone left a lantern", Hufflepuff),
+        Choice(
+          "Sneaking into the Forbidden Forest at night on a dare",
+          Gryffindor,
+        ),
+        Choice(
+          "Getting caught cheating on my Divination O.W.L.",
+          Slytherin,
+        ),
+        Choice(
+          "Detention for being in the library long after hours",
+          Ravenclaw,
+        ),
+        Choice(
+          "Nothing — I would never give them a reason to send one",
+          Hufflepuff,
+        ),
       ],
     ),
     Question(
-      "Which would trouble you most to leave behind in a fire?",
+      "Locked in a duel, your opponent casts an unknown spell. You shout…",
       [
-        Choice("A half-finished letter to someone you love", Hufflepuff),
-        Choice("A notebook of ideas no one else has read", Ravenclaw),
-        Choice("A token that proves you were braver than you felt", Gryffindor),
-        Choice("A key to a door only you know exists", Slytherin),
-      ],
-    ),
-    Question(
-      "If you could bottle one moment forever, which would it be?",
-      [
-        Choice("The second before a leap, when the ground falls away", Gryffindor),
-        Choice("The hush after a secret plan finally clicks into place", Slytherin),
-        Choice("The spark when a puzzle's last piece turns in your hand", Ravenclaw),
-        Choice("A shared meal that runs long past midnight, nobody leaving", Hufflepuff),
-      ],
-    ),
-    Question(
-      "You find a fork in an old road. Which path feels right?",
-      [
-        Choice("The steep path toward storm-lit cliffs", Gryffindor),
-        Choice("The narrow path that slips behind the hills unseen", Slytherin),
-        Choice("The long path lined with stone markers and riddles", Ravenclaw),
-        Choice("The wide path where travelers share water and news", Hufflepuff),
+        Choice("Expelliarmus!", Gryffindor),
+        Choice("Protego!", Hufflepuff),
+        Choice("Stupefy!", Ravenclaw),
+        Choice("Crucio!", Slytherin),
       ],
     ),
   ]

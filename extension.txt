@@ -10,7 +10,7 @@ house reveal where the user's drawing becomes a glowing house token. Returning
 to the animator applies a house animation preset and shows a house badge.
 
 Quiz (separate screen):
-1. Five ambiguous questions
+1. Five Hogwarts-style questions (hurt-most, Dumbledore quote, exam ethics, Howler, duel spell)
 2. Four clickable answers per question, each mapped to a house.
 3. Hat whispers and G/S/R/H score pips update as you answer.
 4. Sort Me! tallies the majority house and opens the reveal.
