@@ -1,0 +1,11 @@
+build/
+.gleam/
+*.beam
+erl_crash.dump
+node_modules/
+.DS_Store
+.server_logs/
+.provenance/
+.provenance-manifest
+*.zip
+.vscode/

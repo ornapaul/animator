@@ -1,0 +1,30 @@
+Extension Name: Sorting Hat Quiz (Separate Screen) + House Token Reveal
+
+Overview:
+This extension adds a Hogwarts Sorting Hat experience to Animator. From the main
+drawing screen, users click Sorting Hat and move to a dedicated quiz page with
+multiple-choice prompts.
+Each answer quietly scores a house, and the totals are added together so that the majority 
+points deterimes the users sorted house. After the quiz, Sort Me! opens a dramatic
+house reveal where the user's drawing becomes a glowing house token. Returning
+to the animator applies a house animation preset and shows a house badge.
+
+Quiz (separate screen):
+1. Five ambiguous questions
+2. Four clickable answers per question, each mapped to a house.
+3. Hat whispers and G/S/R/H score pips update as you answer.
+4. Sort Me! tallies the majority house and opens the reveal.
+
+Reveal + return:
+1. Full-screen house announcement, motto, and trait line.
+2. The current drawing replays as a house-colored token.
+3. Back to Animator applies that house's speed/shape preset and keeps a badge.
+4. Reset / Sort Again restores pre-quiz settings.
+
+House presets: Gryffindor (bold/fast, crimson/gold), Slytherin (sleek/slow,
+emerald/silver), Ravenclaw (detail bump, sapphire/bronze), Hufflepuff (steady,
+honey/amber).
+
+Implementation: src/sorting.gleam (questions/scoring/presets), src/app.gleam
+(Animator/Sorting/Reveal screens), src/render.gleam (house colors). Phase 2
+features stay intact on the animator screen.
