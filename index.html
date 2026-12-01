@@ -10,8 +10,14 @@
 <body>
   <div id="app"></div>
   <script type="module">
-    import { main } from "./app.mjs";
-    main();
+    // Prefer the live gleam_dev build; fall back to the bundled app for GitHub Pages.
+    try {
+      const { main } = await import("./build/dev/javascript/animator/app.mjs");
+      main();
+    } catch (_) {
+      const { main } = await import("./app.mjs");
+      main();
+    }
   </script>
 </body>
 </html>
